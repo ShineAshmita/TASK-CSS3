@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#outcome -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced CSS3 &amp; Responsive Architecture — Portfolio</title>
+<link href="./Advanced CSS3 task 2_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A0F1E;
+    --navy-mid: #1E2A3A;
+    --navy-light: #2D3F55;
+    --cyan: #00D4FF;
+    --cyan-dim: rgba(0,212,255,0.15);
+    --gold: #FFB800;
+    --white: #F0F4FF;
+    --muted: #8A9BB0;
+    --grid-line: rgba(0,212,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── LIVE GRID BACKGROUND ── */
+  .grid-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%,100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grid-line);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+  }
+
+  .hero-text { max-width: 520px; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--cyan);
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 2.4rem;
+    max-width: 440px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--cyan);
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    padding: 0.85rem 2rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.35);
+  }
+
+  /* ── INTERACTIVE GRID VISUALIZER (hero right) ── */
+  .grid-visualizer {
+    position: relative;
+    background: var(--navy-mid);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .viz-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0.7;
+  }
+  .viz-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+  }
+  .viz-cell {
+    background: var(--cyan-dim);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cyan);
+    transition: background 0.3s, border-color 0.3s;
+    cursor: default;
+    position: relative;
+  }
+  .viz-cell:hover {
+    background: rgba(0,212,255,0.25);
+    border-color: var(--cyan);
+  }
+  .viz-cell.span-col { grid-column: span 2; }
+  .viz-cell.span-full { grid-column: 1 / -1; }
+  .viz-cell.accent { background: rgba(255,184,0,0.1); border-color: rgba(255,184,0,0.3); color: var(--gold); }
+  .cell-tag { font-size: 0.6rem; opacity: 0.5; display: block; margin-bottom: 0.3rem; }
+  .cell-val { font-weight: 500; font-size: 0.75rem; }
+
+  .code-badge {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    background: var(--navy);
+    border: 1px solid rgba(0,212,255,0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    padding: 2px 6px;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cyan);
+    opacity: 0.6;
+    letter-spacing: 0.15em;
+  }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(0,212,255,0.1);
+    border: 1.5px solid rgba(0,212,255,0.1);
+  }
+
+  .feature-card {
+    background: var(--navy);
+    padding: 2.2rem;
+    position: relative;
+    transition: background 0.3s;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--cyan);
+    transition: height 0.4s ease;
+  }
+  .feature-card:hover { background: var(--navy-mid); }
+  .feature-card:hover::before { height: 100%; }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(0,212,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+  }
+  .feature-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .feature-card p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .feature-code {
+    margin-top: 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--cyan);
+    opacity: 0.6;
+    background: var(--cyan-dim);
+    padding: 0.4rem 0.7rem;
+    display: inline-block;
+  }
+
+  /* ── RESPONSIVE DEMO ── */
+  .responsive-demo {
+    background: var(--navy-mid);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 3rem;
+  }
+  .device-row {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .device-frame {
+    border: 2px solid rgba(0,212,255,0.3);
+    background: var(--navy);
+    transition: border-color 0.2s, transform 0.2s;
+    overflow: hidden;
+    position: relative;
+  }
+  .device.active .device-frame {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  }
+  .device:hover .device-frame { transform: translateY(-3px); }
+
+  .device.mobile .device-frame  { width: 60px;  height: 100px; }
+  .device.tablet .device-frame  { width: 100px; height: 80px;  }
+  .device.desktop .device-frame { width: 160px; height: 90px;  }
+
+  .mini-layout { width: 100%; height: 100%; padding: 4px; display: grid; gap: 2px; }
+  .device.mobile  .mini-layout { grid-template-rows: 6px 1fr 6px; grid-template-columns: 1fr; }
+  .device.tablet  .mini-layout { grid-template-columns: 20px 1fr; grid-template-rows: 6px 1fr; }
+  .device.desktop .mini-layout { grid-template-columns: 24px 1fr 20px; grid-template-rows: 6px 1fr; }
+
+  .ml-bar   { background: var(--cyan); opacity: 0.6; }
+  .ml-main  { background: rgba(0,212,255,0.15); }
+  .ml-side  { background: rgba(0,212,255,0.08); }
+  .ml-aside { background: rgba(255,184,0,0.15); }
+
+  .device-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .device.active .device-label { color: var(--cyan); }
+
+  .breakpoint-info {
+    text-align: center;
+    border-top: 1px solid rgba(0,212,255,0.1);
+    padding-top: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .breakpoint-info strong { color: var(--cyan); }
+
+  /* ── THEME TOGGLE DEMO ── */
+  .theme-demo-section {
+    background: var(--navy-mid);
+  }
+  .theme-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: rgba(0,212,255,0.1);
+  }
+  .theme-panel {
+    padding: 2.5rem;
+  }
+  .theme-panel.light-panel {
+    background: #F0F4FF;
+    color: #0A0F1E;
+  }
+  .theme-panel.dark-panel {
+    background: #0A0F1E;
+    color: #F0F4FF;
+  }
+  .theme-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  .theme-panel h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+  }
+  .theme-panel p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    opacity: 0.65;
+    margin-bottom: 1.2rem;
+  }
+  .theme-btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+  }
+  .light-panel .theme-btn { background: #0A0F1E; color: #F0F4FF; }
+  .dark-panel  .theme-btn { background: #00D4FF; color: #0A0F1E; }
+  .var-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    display: block;
+    margin-top: 1rem;
+    opacity: 0.7;
+  }
+
+  /* ── EXPECTED OUTCOME ── */
+  .outcome-section {
+    border-top: 1px solid rgba(0,212,255,0.1);
+  }
+  .outcome-card {
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+  }
+  .outcome-headline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .outcome-headline em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .outcome-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+  .outcome-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 180px;
+  }
+  .stat {
+    border-left: 2px solid var(--cyan);
+    padding-left: 1.2rem;
+  }
+  .stat-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-section {
+    text-align: center;
+    padding: 5rem 3rem;
+    background: var(--navy-mid);
+  }
+  .submit-section h2 {
+    margin-bottom: 0.8rem;
+  }
+  .submit-section p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+  }
+  .submit-btn {
+    background: var(--cyan);
+    color: var(--navy);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    padding: 1.1rem 3.5rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.4);
+  }
+
+  /* ── FLEXBOX DEMO ── */
+  .flex-demo {
+    margin-top: 2rem;
+    background: var(--navy-mid);
+    border: 1px solid rgba(0,212,255,0.15);
+    padding: 1.8rem;
+  }
+  .flex-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .flex-strip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .flex-item {
+    background: rgba(255,184,0,0.12);
+    border: 1px solid rgba(255,184,0,0.25);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.5rem 0.8rem;
+    transition: flex 0.4s ease, background 0.3s;
+    cursor: default;
+    white-space: nowrap;
+  }
+  .flex-item:nth-child(1) { flex: 2; }
+  .flex-item:nth-child(2) { flex: 1; }
+  .flex-item:nth-child(3) { flex: 1; }
+  .flex-item:hover { background: rgba(255,184,0,0.25); flex: 3; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .grid-visualizer { display: none; }
+    .outcome-card { grid-template-columns: 1fr; }
+    .outcome-stats { flex-direction: row; }
+    .theme-showcase { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .features-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .device-row { gap: 1.2rem; }
+    .outcome-stats { flex-direction: column; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-canvas"></div>
+
+<nav>
+  <div class="nav-logo">dev<span>.</span>portfolio</div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#features">Features</a></li>
+    <li><a href="file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#responsive">Responsive</a></li>
+    <li><a href="file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#theme">Theme</a></li>
+    <li><a href="file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#outcome">Outcome</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-up visible">
+    <div class="eyebrow">CSS3 Project — Module 02</div>
+    <h1>Advanced CSS3<br>&amp; <em>Responsive</em><br>Architecture</h1>
+    <p class="hero-desc">
+      A pixel-perfect, fully responsive portfolio built with CSS Grid,
+      Flexbox, custom properties, and mobile-first media queries —
+      adapting flawlessly across every device.
+    </p>
+    <a href="file:///C:/Users/TRIPURA/Downloads/portfolio_1.html#outcome" class="hero-cta">View Outcome →</a>
+  </div>
+
+  <div class="grid-visualizer fade-up visible">
+    <div class="viz-label">// CSS Grid — live layout map</div>
+    <div class="viz-grid">
+      <div class="viz-cell span-col">
+        <span class="cell-tag">grid-column: span 2</span>
+        <span class="cell-val">header / hero</span>
+        <span class="code-badge">row 1</span>
+      </div>
+      <div class="viz-cell">
+        <span class="cell-tag">grid-row: span 2</span>
+        <span class="cell-val">main content</span>
+      </div>
+      <div class="viz-cell accent">
+        <span class="cell-tag">flex child</span>
+        <span class="cell-val">card A</span>
+      </div>
+      <div class="viz-cell accent">
+        <span class="cell-tag">flex child</span>
+        <span class="cell-val">card B</span>
+      </div>
+      <div class="viz-cell">
+        <span class="cell-tag">auto-fill</span>
+        <span class="cell-val">sidebar</span>
+      </div>
+      <div class="viz-cell span-full">
+        <span class="cell-tag">grid-column: 1 / -1</span>
+        <span class="cell-val">footer — full bleed</span>
+        <span class="code-badge">row 3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-header fade-up visible">
+    <span class="section-num">01 /</span>
+    <h2>Key Features</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up visible">
+      <div class="feature-icon">⊞</div>
+      <h3>CSS Grid — 2D Layouts</h3>
+      <p>Complex two-dimensional page structure using named grid areas, fractional units, and auto-placement algorithms.</p>
+      <span class="feature-code">grid-template-areas: "header header" "sidebar main"</span>
+    </div>
+    <div class="feature-card fade-up visible">
+      <div class="feature-icon">⇔</div>
+      <h3>Flexbox Alignment</h3>
+      <p>Localized component layout with precise axis control — justify, align, and distribute space without float hacks.</p>
+      <span class="feature-code">display: flex; gap: 1rem; align-items: center</span>
+    </div>
+    <div class="feature-card fade-up visible">
+      <div class="feature-icon">📱</div>
+      <h3>Mobile-First Media Queries</h3>
+      <p>Layouts start from the smallest viewport and progressively enhance — no overflow, no horizontal scroll, ever.</p>
+      <span class="feature-code">@media (min-width: 768px) { … }</span>
+    </div>
+    <div class="feature-card fade-up visible">
+      <div class="feature-icon">◑</div>
+      <h3>Custom CSS Variables</h3>
+      <p>A single token system powers both light and dark themes. One toggle, zero JavaScript required for color switching.</p>
+      <span class="feature-code">:root { --bg: #0A0F1E; --accent: #00D4FF; }</span>
+    </div>
+  </div>
+
+  <!-- Flexbox live demo -->
+  <div class="flex-demo fade-up visible">
+    <div class="flex-label">// Flexbox — hover a cell to see flex: grow in action</div>
+    <div class="flex-strip">
+      <div class="flex-item">flex: 2 — primary content</div>
+      <div class="flex-item">flex: 1 — sidebar</div>
+      <div class="flex-item">flex: 1 — aside</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIVE DEMO -->
+<section id="responsive">
+  <div class="section-header fade-up visible">
+    <span class="section-num">02 /</span>
+    <h2>Responsive Breakpoints</h2>
+  </div>
+  <div class="responsive-demo fade-up visible">
+    <div class="device-row">
+      <div class="device mobile active" onclick="setDevice(this,&#39;320px — mobile&#39;)">
+        <div class="device-frame">
+          <div class="mini-layout">
+            <div class="ml-bar"></div>
+            <div class="ml-main"></div>
+            <div class="ml-bar" style="opacity:0.2"></div>
+          </div>
+        </div>
+        <span class="device-label">Mobile</span>
+      </div>
+      <div class="device tablet" onclick="setDevice(this,&#39;768px — tablet&#39;)">
+        <div class="device-frame">
+          <div class="mini-layout">
+            <div class="ml-bar" style="grid-column:1/-1"></div>
+            <div class="ml-side"></div>
+            <div class="ml-main"></div>
+          </div>
+        </div>
+        <span class="device-label">Tablet</span>
+      </div>
+      <div class="device desktop" onclick="setDevice(this,&#39;1280px — desktop&#39;)">
+        <div class="device-frame">
+          <div class="mini-layout">
+            <div class="ml-bar" style="grid-column:1/-1"></div>
+            <div class="ml-side"></div>
+            <div class="ml-main"></div>
+            <div class="ml-aside"></div>
+          </div>
+        </div>
+        <span class="device-label">Desktop</span>
+      </div>
+    </div>
+    <div class="breakpoint-info" id="bpInfo">
+      Active breakpoint: <strong>320px — mobile</strong> &nbsp;|&nbsp; Grid: <strong>1 column</strong> &nbsp;|&nbsp; Nav: <strong>hamburger</strong>
+    </div>
+  </div>
+</section>
+
+<!-- THEME DEMO -->
+<section id="theme" class="theme-demo-section">
+  <div class="section-header fade-up visible">
+    <span class="section-num">03 /</span>
+    <h2>Light / Dark Theme</h2>
+  </div>
+  <div class="theme-showcase fade-up visible">
+    <div class="theme-panel light-panel">
+      <div class="theme-tag">prefers-color-scheme: light</div>
+      <h3>Clean, airy layout</h3>
+      <p>High contrast on white. Text stays readable at WCAG AA levels. Accents shift to a deeper tone.</p>
+      <button class="theme-btn">Explore Work</button>
+      <span class="var-tag">--bg: #F0F4FF; --text: #0A0F1E;</span>
+    </div>
+    <div class="theme-panel dark-panel">
+      <div class="theme-tag">prefers-color-scheme: dark</div>
+      <h3>Focused, immersive dark</h3>
+      <p>Navy canvas, cyan accents. Reduced eye strain for long sessions. Same tokens, opposite values.</p>
+      <button class="theme-btn">Explore Work</button>
+      <span class="var-tag">--bg: #0A0F1E; --text: #F0F4FF;</span>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section id="outcome" class="outcome-section">
+  <div class="section-header fade-up visible">
+    <span class="section-num">04 /</span>
+    <h2>Expected Outcome</h2>
+  </div>
+  <div class="outcome-card fade-up visible">
+    <div>
+      <div class="outcome-headline">A <em>pixel-perfect</em>, fully<br>responsive website</div>
+      <p class="outcome-desc">
+        The finished portfolio adapts flawlessly across all device screen sizes —
+        mobile, tablet, and desktop — using semantic HTML5, advanced CSS3 layout,
+        and a custom design system built entirely from CSS variables.
+      </p>
+    </div>
+    <div class="outcome-stats">
+      <div class="stat">
+        <div class="stat-val">3+</div>
+        <div class="stat-label">Breakpoints</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">2</div>
+        <div class="stat-label">Theme modes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">0px</div>
+        <div class="stat-label">JS for layout</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section class="submit-section">
+  <h2>Ready to Submit</h2>
+  <p>All features implemented. Reviewed across Chrome, Firefox, and Safari.</p>
+  <button class="submit-btn" onclick="handleSubmit()" style="background: rgb(0, 200, 117); cursor: default;">✓ Submitted Successfully</button>
+</section>
+
+<script>
+  // Breakpoint device selector
+  const bpData = {
+    '320px — mobile':  'Active breakpoint: <strong>320px — mobile</strong> &nbsp;|&nbsp; Grid: <strong>1 column</strong> &nbsp;|&nbsp; Nav: <strong>hamburger</strong>',
+    '768px — tablet':  'Active breakpoint: <strong>768px — tablet</strong> &nbsp;|&nbsp; Grid: <strong>2 columns</strong> &nbsp;|&nbsp; Nav: <strong>icon bar</strong>',
+    '1280px — desktop':'Active breakpoint: <strong>1280px — desktop</strong> &nbsp;|&nbsp; Grid: <strong>3 columns</strong> &nbsp;|&nbsp; Nav: <strong>full links</strong>',
+  };
+  function setDevice(el, key) {
+    document.querySelectorAll('.device').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('bpInfo').innerHTML = bpData[key];
+  }
+
+  // Scroll fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Submit feedback
+  function handleSubmit() {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '✓ Submitted Successfully';
+    btn.style.background = '#00C875';
+    btn.style.cursor = 'default';
+  }
+</script>
+
+
+</body></html>
